@@ -1,0 +1,21 @@
+# Ibrahim Ngugi Gatimu — site config
+
+# Custom 404 page.
+# NOTE: this path assumes the site lives at /ibrahim/ (local XAMPP).
+# On production, where the site is the domain root, change to:  ErrorDocument 404 /404.php
+ErrorDocument 404 /ibrahim/404.php
+
+# Block direct web access to the includes directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Sensible static asset caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>

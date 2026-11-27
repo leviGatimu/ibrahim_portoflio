@@ -1,0 +1,8 @@
+# Live credentials — copy includes/config.example.php to includes/config.php on each server
+includes/config.php
+
+# Local tooling
+.claude/
+
+# Redundant archive of an older copy of the site
+ibrahim (2).zip
