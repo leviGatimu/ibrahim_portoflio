@@ -75,11 +75,22 @@ but the year labels still show "—" until real years are entered in the admin.
 
 ## Version control (2026-11-28)
 - Pushed to https://github.com/leviGatimu/ibrahim_portoflio (PUBLIC repo, branch `main`).
-- `includes/config.php` is GITIGNORED (holds live DB credentials). New servers/clones: copy
-  `includes/config.example.php` to `includes/config.php` and fill in credentials. Never commit config.php.
+- SECRETS live only in `includes/db.php` (GITIGNORED, uploaded to the server by hand). `config.php` is
+  committed and `require`s it, failing with a clear message if it's missing. New servers/clones: copy
+  `includes/db.example.php` to `includes/db.php` and fill in credentials. Never commit db.php.
 - Also ignored: `.claude/`, `ibrahim (2).zip` (redundant older copy of the site).
-- SECURITY: `reset.php` (public, resets admin to admin123) and the default admin hash in `db.sql` are
-  in the public repo — delete reset.php from production and make sure the live admin password is changed.
+- `reset.php` removed from the repo (commit ff8ba47) and gitignored; kept locally for local recovery.
+  It still exists in the first commit's history. STILL TODO: delete it from the live server.
+- Credentials are kept OUTSIDE the project in `..\ibrahim2-SECRETS.txt` (never move it into the web root).
+- `db.sql`'s admin hash is for "password" (its comment wrongly says admin123).
+
+## Running locally (2026-11-28)
+- `C:\xampp\php\php -S 127.0.0.1:8090 -t .` from the project root (port 8000 is taken by another process).
+  Serve THIS folder — `C:\xampp\htdocs\ibrahim2` is a separate, diverged copy.
+- Start MariaDB from XAMPP first. Local DB `ybeqkcet_ibrahim` + user of the same name mirror production so
+  config.php works unchanged; data was copied from the local `ibrahim` DB.
+- XAMPP's `mysql.db` grants table was corrupt (Aria checksum) and was repaired; its 6 old rows were
+  unrecoverable. Raw backup of the pre-repair files is in the session scratchpad (mysql-systable-backup).
 
 ## What remains
 - [ ] Client to supply real years for timeline items 3–5 (admin → Timeline; a warning banner on that

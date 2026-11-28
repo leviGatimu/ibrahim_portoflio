@@ -1,13 +1,14 @@
 <?php
-// config.example.php - copy to config.php and fill in real credentials (config.php is gitignored)
+// config.php - Database connection and helper functions
 
 // Canonical production origin (no trailing slash) — used for canonical/OG URLs and the sitemap.
 const SITE_URL = 'https://ibrahim.sowiseafrica.org';
 
-$db_host = 'localhost';
-$db_user = 'YOUR_DB_USER';
-$db_pass = 'YOUR_DB_PASSWORD';
-$db_name = 'YOUR_DB_NAME';
+// Credentials live in db.php, which is gitignored and uploaded to the server by hand.
+if (!is_file(__DIR__ . '/db.php')) {
+    die('Missing includes/db.php — copy includes/db.example.php to includes/db.php and fill in the database credentials.');
+}
+require __DIR__ . '/db.php';
 
 try {
     $pdo = new PDO("mysql:host=$db_host;dbname=$db_name;charset=utf8mb4", $db_user, $db_pass);

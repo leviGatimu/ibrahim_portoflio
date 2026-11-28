@@ -1,5 +1,6 @@
-# Live credentials — copy includes/config.example.php to includes/config.php on each server
-includes/config.php
+# SECRETS — DB credentials. Never commit; upload to the server by hand.
+# Template: includes/db.example.php
+includes/db.php
 
 # Local tooling
 .claude/
