@@ -6,3 +6,6 @@ includes/config.php
 
 # Redundant archive of an older copy of the site
 ibrahim (2).zip
+
+# Resets admin to a known default password — never publish or deploy
+reset.php
